@@ -1,0 +1,342 @@
+
+        :root {
+            --chai-gold: #D4A373;
+            --chai-dark: #78350f;
+            --tapri-blue: #005f73;
+            --neon-pink: #ff0054;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        body,
+        html {
+            height: 100%;
+            font-family: 'Outfit', sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* --- Background Aesthetic --- */
+        .viewport {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("../img/dolly-chai-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+        /* --- Header & Branding --- */
+        .header {
+            position: absolute;
+            top: 40px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .header h1 {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--chai-gold);
+            text-shadow: 0 0 20px rgba(212, 163, 115, 0.5);
+            letter-spacing: -2px;
+            margin-bottom: 0;
+        }
+
+        .header p {
+            font-family: 'Kalam', cursive;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            color: #ccc;
+        }
+
+        /* --- Central Visual: The Glass --- */
+        .chai-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .cutting-glass {
+            position: relative;
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: none;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .tea-liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 75%;
+            background: linear-gradient(to top, #78350f, #D4A373);
+            animation: wave 3s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        .steam {
+            position: absolute;
+            top: -50px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .steam span {
+            width: 2px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            filter: blur(4px);
+            animation: steamRise 2s infinite;
+        }
+
+        /* --- Floating Elements --- */
+        .tag {
+            position: absolute;
+            padding: 8px 15px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .quote-box {
+            position: absolute;
+            bottom: 180px;
+            font-family: 'Kalam', cursive;
+            font-size: 1.4rem;
+            text-align: center;
+            max-width: 400px;
+            min-height: 80px;
+            color: #ffd8a8;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Music Player --- */
+        .player-wrap {
+            position: fixed;
+            bottom: 30px;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .album-art {
+            width: 50px;
+            height: 50px;
+            background: url('https://img.youtube.com/vi/ulYFObB-yu0/0.jpg');
+            background-size: cover;
+            border-radius: 12px;
+            animation: rotate 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .playing .album-art {
+            animation-play-state: running;
+        }
+
+        .player-controls {
+            flex-grow: 1;
+        }
+
+        .track-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .track-info p {
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 10px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 45%;
+            height: 100%;
+            background: var(--chai-gold);
+            border-radius: 2px;
+        }
+
+        .btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        .btn-icon {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-icon:hover {
+            color: var(--chai-gold);
+        }
+
+        /* --- Splash --- */
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 1s ease;
+        }
+
+        .enter-btn {
+            padding: 15px 40px;
+            border: 2px solid var(--chai-gold);
+            background: transparent;
+            color: var(--chai-gold);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-radius: 4px;
+        }
+
+        .enter-btn:hover {
+            background: var(--chai-gold);
+            color: #000;
+            box-shadow: 0 0 30px var(--chai-gold);
+        }
+
+        /* --- Animations --- */
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: scaleY(1) skewX(0deg);
+            }
+
+            50% {
+                transform: scaleY(1.05) skewX(1deg);
+            }
+        }
+
+        @keyframes steamRise {
+            0% {
+                transform: translateY(0) scaleX(1);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100px) scaleX(2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Pour Interaction Animation */
+        .pouring-tea {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to bottom, #D4A373, #78350f);
+            transform: translateX(-50%);
+            z-index: 1;
+            transition: height 0.3s;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 3.5rem;
+            }
+
+            .tag {
+                display: none;
+            }
+
+            .player-wrap {
+                width: 95%;
+                bottom: 15px;
+            }
+        }

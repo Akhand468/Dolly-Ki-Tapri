@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolly Ki Tapri | A Sip of Nostalgia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Outfit:wght@100;300;600&family=Rozha+One&display=swap"
+        rel="stylesheet">
+   <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="splash">
+        <h2 style="font-family: 'Rozha One'; color: var(--chai-gold); margin-bottom: 20px; font-size: 2rem;">Anapur's
+            Pride</h2>
+        <button class="enter-btn" onclick="startExperience()">TASTE THE VIBE</button>
+    </div>
+
+    <div class="grain"></div>
+
+    <main class="viewport" onclick="pourTea(event)">
+
+        <header class="header">
+            <p>ESTD 2026</p>
+            <h1>DOLLY KI TAPRI</h1>
+            <p>Anapur Special • Style Ka Baap</p>
+        </header>
+
+        <div class="chai-container" id="chaiMain">
+            <div class="pouring-tea" id="teaStream"></div>
+            <div class="steam">
+                <span style="animation-delay: 0.1s"></span>
+                <span style="animation-delay: 0.5s"></span>
+                <span style="animation-delay: 0.8s"></span>
+            </div>
+            <div class="cutting-glass">
+                <div class="tea-liquid"></div>
+            </div>
+        </div>
+
+        <div class="quote-box" id="quote-box">
+            "System hi hang ho gaya!"
+        </div>
+
+        <!-- Floating Nostalgia Details -->
+        <div class="tag" style="top: 25%; left: 15%; animation: float 4s infinite ease-in-out;">Price: ₹10 Only</div>
+        <div class="tag" style="top: 60%; left: 10%; animation: float 5s infinite ease-in-out;">Extra Elaichi</div>
+        <div class="tag" style="top: 30%; right: 12%; animation: float 6s infinite ease-in-out;">Bill Gates Approved
+        </div>
+        <div class="tag" style="bottom: 30%; right: 15%; animation: float 4.5s infinite ease-in-out;">Signature Pour
+        </div>
+
+        <!-- Simple Music Controls -->
+        <div class="player-wrap" id="player">
+            <div class="btns">
+                <span class="btn-icon" onclick="previousSong()">⏮</span>
+
+                <span class="btn-icon" id="playBtn" onclick="togglePlay()">▶</span>
+
+                <span class="btn-icon" onclick="nextSong()">⏭</span>
+            </div>
+        </div>
+        <!-- Hidden YT Player for Audio -->
+        <div id="youtube-player"></div>
+    </main>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="js/script.js"></script>
+</body>
+
+</html>
